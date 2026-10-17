@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77,<81"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dqn-atari-atlantis"
+version = "0.1.0"
+description = "PyTorch DQN implementation for Atari Atlantis"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=2,<3",
+    "torch>=2.6,<3",
+    "gymnasium>=1.3,<1.5",
+    "ale-py>=0.11.2,<0.13,!=0.12.0",
+    "opencv-python-headless>=4.10,<6",
+    "pandas>=2.2,<4",
+    "matplotlib>=3.9,<4",
+    "PyYAML>=6,<7",
+]
+
+[project.optional-dependencies]
+video = ["moviepy>=2.2,<3"]
+test = ["pytest>=8,<10", "Pillow>=11,<12"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["dqn_atari*"]
+
+[tool.setuptools]
+include-package-data = false

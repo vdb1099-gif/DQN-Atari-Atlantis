@@ -1,0 +1,36 @@
+# Atari Atlantis configuration. No explicit sticky-action override.
+# ALE's inspected default probability 0.25 is runtime metadata, not a gym.make argument.
+environment:
+  env_id: ALE/Atlantis-v5
+  internal_frameskip: 1
+  noop_max: 30
+  frame_skip: 4
+  reward_scale: 100.0
+  frame_size: 84
+  frame_stack: 4
+training:
+  # Budget, schedules and frequencies count outer agent iterations, not ALE frames.
+  total_timesteps: 5000000
+  seed: 1
+  learning_rate: 7.5e-5
+  batch_size: 32
+  gamma: 0.99
+  buffer_size: 500000
+  learning_starts: 100000
+  start_e: 1.0
+  end_e: 0.03
+  exploration_fraction: 0.25
+  tau: 1.0
+  target_network_frequency: 10000
+  train_frequency: 2
+  save_model: true
+  save_checkpoints: true
+  checkpoint_frequency: 100000
+  resume_from_checkpoint: false
+  plot_frequency: 25000
+  save_intermediate_plots: true
+  capture_video: false
+runtime:
+  # Standalone filesystem default; relative to this file, not interactive session state.
+  output_root: ../runs/atlantis
+  device: auto

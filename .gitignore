@@ -1,0 +1,34 @@
+# Interpreter, test and local tooling caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+.venv-*/
+venv/
+
+# Packaging artifacts
+/build/
+/dist/
+*.egg-info/
+
+/runs/
+/outputs/
+/checkpoints/
+/videos/
+/plots/
+/.atlantis-smoke-*/
+/dqn_atlantis_final.pth
+/episode_metrics.csv
+/loss_metrics.csv
+/run_metadata*.json
+
+# Machine-specific files; no ROMs or credentials belong in the source checkout
+.DS_Store
+Thumbs.db
+Desktop.ini
+.env
+/roms/
+/ROMs/
+
