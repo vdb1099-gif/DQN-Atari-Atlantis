@@ -3,12 +3,14 @@
 A custom PyTorch implementation of vanilla Deep Q-Learning for
 `ALE/Atlantis-v5`, developed by **Vincenzo Di Benedetto**. The project provides
 training, evaluation, video recording, YAML configuration and regression tests.
+The DQN algorithm described by [Mnih et al. (2015)](https://doi.org/10.1038/nature14236)
+inspired this project.
 Standard Atari wrappers were adapted by the author from CleanRL; the custom
 `RewardScalingWrapper` was developed by the author. Applicable upstream notices
 are retained in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 [Installation](#installation) · [Training](#training) · [Evaluation](#evaluation) ·
-[Tests](#tests) · [Behavior](docs/behavior.md)
+[Results](#recovered-model-results) · [Tests](#tests) · [Behavior](docs/behavior.md)
 
 ## Implementation
 
@@ -118,8 +120,8 @@ model and plots. Short runs may have empty CSVs and no meaningful learning curve
 ## Evaluation
 
 No trained model is bundled. These examples require a final-model artifact
-produced by a local training run. Bare state dictionaries and interruption
-checkpoints are not accepted by this CLI.
+from a completed training run. The same commands can use the recovered final
+model if available. The CLI accepts the final-model format.
 
 ```powershell
 & $python -m dqn_atari.evaluate --model runs/atlantis/dqn_atlantis_final.pth --protocol greedy --device cpu
@@ -133,6 +135,23 @@ deviation. Supported overrides include `--episodes` and `--epsilon`. Video
 requires a new or empty destination. Evaluation does not reseed each reset or
 introduce a new episode cap; termination/truncation and underlying limits apply.
 A smoke-trained model is not evidence of learning performance.
+
+### Recovered-model results
+
+On 4 December 2026, the recovered final model from the original Atlantis run
+was evaluated on CPU using the greedy command above. The policy used ε = 0
+for 30 episodes on `ALE/Atlantis-v5`. Scores are unscaled Atari rewards, with
+no explicit reset seeds.
+
+| Episodes | Mean score | Population standard deviation | Score range |
+| ---: | ---: | ---: | ---: |
+| 30 | 94,033.33 | 47,041.83 | 18,800–234,100 |
+
+To repeat the protocol with the same weights, use the recovered
+`dqn_atlantis_final.pth` as the `--model` argument. Its SHA-256 is
+`95bae22a6374ef45e8e900e8bb79297b7f56c32f9106acd84c5a680b678f8019`.
+The run used Windows, Python 3.12.14, PyTorch 2.14.1+cpu, NumPy 2.5.3,
+Gymnasium 1.4.0 and ALE-Py 0.12.1. Episode scores vary between runs.
 
 ## Tests
 
@@ -154,7 +173,7 @@ Initialization metadata records effective settings, overrides, seed policy,
 versions, device, environment properties, time and a configuration fingerprint.
 It does not guarantee completion or deterministic trajectories. CPU regression
 checks do not establish CUDA correctness, long-run numerical equivalence or
-cross-version equality. No benchmark-matched evaluation is claimed.
+cross-version equality.
 
 Interruption recovery restores networks, optimizer and counters but rebuilds
 replay and performs another warmup. Replay, RNG, emulator state, current
